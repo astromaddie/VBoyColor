@@ -60,6 +60,11 @@ if [[ -n "$frame_target" ]]; then
     exit $status
 fi
 
+# a --dir given as ~/x or $HOME/x means the Frame's home
+install_dir="${install_dir/#\~/$HOME}"
+install_dir="${install_dir/#\$HOME/$HOME}"
+[[ "$install_dir" == /* ]] || die "--dir needs a full path"
+
 [[ "$(uname -m)" == "aarch64" && -d "$steam_root" ]] \
     || die "run this on the Steam Frame (or use --frame steamos@<headset> from a computer)"
 
