@@ -52,11 +52,11 @@ if [[ -n "$frame_target" ]]; then
     [[ "$title" != "VBoy Color" ]] && args+=(--title "$title")
     (( uninstall )) && args+=(--uninstall)
     say "Copying the installer to $frame_target ..."
-    ssh "$frame_target" "mkdir -p $tmp"
+    ssh -n "$frame_target" "mkdir -p $tmp"
     scp -q -r "$here"/. "$frame_target:$tmp/"
     status=0
     ssh -t "$frame_target" "bash $tmp/install-vboycolor.sh $(printf '%q ' "${args[@]}")" || status=$?
-    ssh "$frame_target" "rm -rf $tmp"
+    ssh -n "$frame_target" "rm -rf $tmp"
     exit $status
 fi
 
