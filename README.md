@@ -8,7 +8,21 @@ bindings and a SteamVR projection-layer path so each eye gets its own Virtual Bo
 picture. It also includes a Steam library installer with artwork. No streaming PC
 or Android compatibility layer is needed on the Frame.
 
-Start with [the Frame guide](docs/STEAM_FRAME.md) for installation, controls and a
+## Install on Steam Frame
+
+Download the install ZIP from the [latest release](https://github.com/astromaddie/VBoyColor/releases/latest).
+You need your own Virtual Boy ROMs (`.vb`, from cartridges you own). Unzip it and run this on the
+Frame, in a terminal or over SSH:
+
+```sh
+./install-vboycolor.sh
+```
+
+From a computer that can SSH to the Frame, use
+`./install-vboycolor.sh --frame steamos@frame.local` instead. It adds VBoy Color to your library and
+Steam restarts once while it does that. Put your ROMs in `~/Games/VBoyColor/roms`.
+
+Start with [the Frame guide](docs/STEAM_FRAME.md) for controls and a
 fresh build. [BUILDING.md](docs/BUILDING.md) covers the other targets. The upstream
 project's features, credits and downloads are described below; links to
 `yuk27/VBoyColor/releases` are upstream releases, not releases made by this fork.
@@ -196,13 +210,15 @@ restarts); VBoy Color then keeps it instead of asking for 120 Hz.
 
 ### Frame (Steam Frame)
 
-1. Build this branch's `VBoyColorVR-linux-arm64` package using
-   [the Frame build guide](docs/STEAM_FRAME.md#building-it-yourself), then copy the
-   whole package folder to the Frame. Upstream release archives are named
+1. Download the install ZIP from [this fork's latest release](https://github.com/astromaddie/VBoyColor/releases/latest)
+   and run `./install-vboycolor.sh` (see the install section at the top). To build the
+   `VBoyColorVR-linux-arm64` package yourself instead, use
+   [the Frame build guide](docs/STEAM_FRAME.md#building-it-yourself) and copy the
+   whole package folder to the Frame. Upstream's release archives are named
    `VBoyColor-<version>-linux-arm64.tar.gz`; those come from
-   [yuk27/VBoyColor](https://github.com/yuk27/VBoyColor/releases).
+   [yuk27/VBoyColor](https://github.com/yuk27/VBoyColor/releases) and aren't this port.
 2. Put your `.vb` ROMs in its `roms` folder.
-3. Run `./install-to-steam.py` in that folder: it adds VBoy Color to
+3. If you built the package yourself, run `./install-to-steam.py` in that folder: it adds VBoy Color to
    Steam with its icon and library artwork (Steam closes for a moment while
    it does). Start it from the library - started from Steam, SteamVR hands
    it the controllers.
