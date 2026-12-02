@@ -165,7 +165,7 @@ def is_ours(entry, exe):
     return get(entry, "Exe", "").strip('"') == exe
 
 
-def update_config(config, here, exe, vr, uninstall):
+def update_config(config, here, exe, vr, uninstall, name=NAME):
     vdf = os.path.join(config, "shortcuts.vdf")
     root = parse_vdf(open(vdf, "rb").read()) if os.path.exists(vdf) else [("shortcuts", [])]
     shortcuts = get(root, "shortcuts")
@@ -190,7 +190,7 @@ def update_config(config, here, exe, vr, uninstall):
             appid = get(entry, "appid", 0) & 0xFFFFFFFF
         else:
             # Steam's own id for a non-Steam game: from the path and the name.
-            appid = (zlib.crc32(('"%s"%s' % (exe, NAME)).encode()) & 0xFFFFFFFF) | 0x80000000
+            appid = (zlib.crc32(('"%s"%s' % (exe, name)).encode()) & 0xFFFFFFFF) | 0x80000000
             # (the fields, spelled and ordered as Steam writes them itself)
             entry = [("appid", struct.unpack("<i", struct.pack("<I", appid))[0]), ("appname", ""), ("Exe", ""),
                      ("StartDir", ""), ("icon", ""), ("ShortcutPath", ""), ("LaunchOptions", ""), ("IsHidden", 0),
@@ -198,7 +198,7 @@ def update_config(config, here, exe, vr, uninstall):
                      ("DevkitGameID", ""), ("DevkitOverrideAppID", 0), ("LastPlayTime", 0), ("FlatpakAppID", ""),
                      ("sortas", ""), ("tags", [])]
             shortcuts.append((str(len(shortcuts)), entry))
-        put(entry, "appname", NAME)
+        put(entry, "appname", name)
         put(entry, "Exe", '"%s"' % exe)
         put(entry, "StartDir", '"%s"' % here)
         put(entry, "icon", os.path.join(here, "steam", "icon.png"))
@@ -219,6 +219,7 @@ def main():
     parser = argparse.ArgumentParser(description="Add VBoy Color to Steam with its name, icon and artwork.")
     parser.add_argument("--window", action="store_true", help="add the window app (VBoyColor) instead of the VR app")
     parser.add_argument("--uninstall", action="store_true", help="take VBoy Color out of Steam")
+    parser.add_argument("--name", default=NAME, help="the title in the library (default: %(default)s)")
     parser.add_argument("--yes", "-y", action="store_true", help="don't ask before closing Steam")
     parser.add_argument("--steam-root", help=argparse.SUPPRESS)  # (tests: a Steam folder that isn't the real one)
     args = parser.parse_args()
@@ -235,12 +236,12 @@ def main():
     # (a test's Steam folder isn't the running Steam's: leave Steam alone)
     with SteamClosed(ask=not args.yes) if not args.steam_root else contextlib.nullcontext():
         for config in configs:
-            found = update_config(config, here, exe, vr=not args.window, uninstall=args.uninstall)
+            found = update_config(config, here, exe, vr=not args.window, uninstall=args.uninstall, name=args.name)
             account = os.path.basename(os.path.dirname(config))
             if args.uninstall:
-                print("Steam account %s: %s" % (account, "removed VBoy Color" if found else "VBoy Color wasn't there"))
+                print("Steam account %s: %s" % (account, "removed %s" % args.name if found else "%s wasn't there" % args.name))
             else:
-                print("Steam account %s: %s VBoy Color" % (account, "updated" if found else "added"))
+                print("Steam account %s: %s %s" % (account, "updated" if found else "added", args.name))
 
 
 if __name__ == "__main__":
