@@ -1,21 +1,34 @@
 ## Steam Frame
 
-The Frame work is on [`steam-frame`](https://github.com/astromaddie/VBoyColor/tree/steam-frame).
-It adds native Linux ARM64 packaging, a SteamVR projection layer that keeps each
-eye's picture separate, and bindings for the Frame's controllers.
+This is my fork of [yuk27/VBoyColor](https://github.com/yuk27/VBoyColor), the Virtual Boy
+emulator that shows games in color and in 3D. The Frame work is on the
+[`steam-frame`](https://github.com/astromaddie/VBoyColor/tree/steam-frame) branch, and
+this page is the upstream README plus this note.
 
-Start with the [Frame build and installation guide](https://github.com/astromaddie/VBoyColor/blob/steam-frame/docs/STEAM_FRAME.md)
-for the toolchain, package and Steam library setup. You need your own Virtual Boy ROMs.
+On the Frame it's a native Linux ARM64 app using OpenXR and Vulkan. No streaming PC, x86
+translation or Lepton. The branch adds ARM64 packaging, a SteamVR projection layer that
+keeps each eye's picture separate (so the 3D works), the Frame controller bindings and an
+installer that adds the app to Steam.
+
+You need your own Virtual Boy ROMs. None are included. The short path:
 
 ```sh
 git clone --recurse-submodules --branch steam-frame https://github.com/astromaddie/VBoyColor.git
 cd VBoyColor
+DOCKER_DEFAULT_PLATFORM=linux/arm64 ./tools/steam_frame/build-linux-arm64.sh
 ```
 
-The upstream README for `main` follows. Its general downloads and build instructions
-are separate from this fork's Frame branch.
+Copy `build-frame/VBoyColorVR-linux-arm64/` to the Frame, put your `.vb` files in its
+`roms` folder and run `./install-to-steam.py`. The
+[Frame guide](https://github.com/astromaddie/VBoyColor/blob/steam-frame/docs/STEAM_FRAME.md)
+has the controls, the refresh rate note and troubleshooting. The release links further
+down are upstream's, not releases from this fork.
+
+The code is GPL-3.0, like upstream. Credit for VBoy Color goes to yuk27 and the people
+listed in the Thanks section below.
 
 ---
+
 
 <h1 align="center"><img src="assets/logo/vboycolor-logo.png" alt="VBoy Color" width="380"></h1>
 
@@ -316,7 +329,9 @@ See [docs/BUILDING.md](docs/BUILDING.md) - the Windows and Linux apps, PC VR,
 the Android app (Quest, phones and TVs) and the RetroArch core, all from one
 CMake project. Every push is built by GitHub Actions.
 
-## Support the project
+## Support the Project (Upstream)
+
+This section is yuk27's. The links go to the upstream author.
 
 [![Support VBoy Color](images/support-badge.svg)](https://ko-fi.com/yuk27)
 
