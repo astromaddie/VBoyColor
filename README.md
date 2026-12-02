@@ -10,19 +10,17 @@ translation or Lepton. The branch adds ARM64 packaging, a SteamVR projection lay
 keeps each eye's picture separate (so the 3D works), the Frame controller bindings and an
 installer that adds the app to Steam.
 
-You need your own Virtual Boy ROMs. None are included. The short path:
+You need your own Virtual Boy ROMs. None are included.
 
-```sh
-git clone --recurse-submodules --branch steam-frame https://github.com/astromaddie/VBoyColor.git
-cd VBoyColor
-DOCKER_DEFAULT_PLATFORM=linux/arm64 ./tools/steam_frame/build-linux-arm64.sh
-```
-
-Copy `build-frame/VBoyColorVR-linux-arm64/` to the Frame, put your `.vb` files in its
-`roms` folder and run `./install-to-steam.py`. The
+To install, download `VBoyColor-v0.1.0-SteamFrame-install.zip` from
+[this fork's release](https://github.com/astromaddie/VBoyColor/releases/latest), unzip it and run
+`./install-vboycolor.sh` on the Frame (Desktop Mode terminal or SSH), or
+`./install-vboycolor.sh --frame steamos@frame.local` from a computer that can SSH to it. It puts
+everything in `~/Games/VBoyColor` and adds VBoy Color to your library. Put your `.vb` files in
+`~/Games/VBoyColor/roms`. The
 [Frame guide](https://github.com/astromaddie/VBoyColor/blob/steam-frame/docs/STEAM_FRAME.md)
-has the controls, the refresh rate note and troubleshooting. The release links further
-down are upstream's, not releases from this fork.
+has the controls, the refresh rate note, building it yourself and troubleshooting. The release
+links further down are upstream's desktop and Quest builds, not this fork's Frame build.
 
 The code is GPL-3.0, like upstream. Credit for VBoy Color goes to yuk27 and the people
 listed in the Thanks section below.
